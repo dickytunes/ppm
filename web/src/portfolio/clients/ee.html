@@ -1,0 +1,23 @@
+<section>
+  <div>
+    <p class="demo-label">Independent portfolio demo</p>
+    <h2>What does the phone actually cost?</h2>
+    <p>A smaller monthly payment can hide a bigger up-front cost. I built this comparison for the portfolio using fictional prices. Change the term to see when the cheaper option switches.</p>
+  </div>
+  <div class="sample plan-demo" hidden>
+    <fieldset>
+      <legend>Compare two payment plans</legend>
+      <div class="choices">
+        <label><input type="radio" name="term" value="12" checked>12 months</label>
+        <label><input type="radio" name="term" value="24">24 months</label>
+        <label><input type="radio" name="term" value="36">36 months</label>
+      </div>
+    </fieldset>
+    <dl class="plans">
+      <div data-upfront="0" data-monthly="36"><dt>£0 up front <span>£36 a month</span></dt><dd></dd></div>
+      <div data-upfront="180" data-monthly="26"><dt>£180 up front <span>£26 a month</span></dt><dd></dd></div>
+    </dl>
+    <output aria-live="polite"></output>
+  </div>
+  <noscript>With the example prices, paying £36 a month costs £432 for a year. Paying £180 up front and £26 a month costs £492.</noscript>
+</section>

@@ -1,0 +1,75 @@
+---
+import { base } from '../lib/base';
+import Portfolio from '../layouts/Portfolio.astro';
+import EVRIArt from '../components/EVRIArt.astro';
+---
+<Portfolio title="Evri — Rich | Pixel Perfect Media"
+  description="Reducing page load time by 45%, saving £130,000 a year on the CMS and leading two engineering squads at Evri."
+  script="project">
+  <article class="wrap study study-evri">
+    <div class="case-head">
+      <div class="case-intro">
+        <a class="case-tag" href={base + "#work"}>All work</a>
+        <h1>Evri<span class="pixel"></span></h1>
+        <p>I joined Evri to improve the experience of using its website. By the time I left, I was responsible for the two squads building its e-commerce platform.</p>
+        <div class="role">
+          <p>Senior UX Developer <span>Feb 2019 – Sep 2022</span></p>
+          <p>Software Engineering Manager <span>Sep 2022 – Feb 2024</span></p>
+        </div>
+      </div>
+      <EVRIArt loading="eager" />
+    </div>
+    <dl class="results">
+      <div><dt>Reduction in page load time</dt><dd>45%</dd></div>
+      <div><dt>Annual CMS savings</dt><dd>£130,000</dd></div>
+      <div><dt>Team members promoted</dt><dd>5 of 10</dd></div>
+    </dl>
+    <div class="case-copy">
+      <section>
+        <h2>Getting 2.6 seconds back</h2>
+        <div>
+          <p>A page that takes 5.8 seconds to load is a long wait for someone trying to send a parcel. I saw an opportunity to improve performance by giving developers a shared set of interface components.</p>
+          <p>I made the business case for the library and managed the first release using Scrum. Page load time fell from 5.8 to 3.2 seconds. I also worked on accessibility across the site.</p>
+          <figure class="compare">
+            <figcaption>Page load time</figcaption>
+            <div class="timing"><span>Before</span><div class="track"><div></div></div><strong>5.8 s</strong></div>
+            <div class="timing after"><span>After</span><div class="track"><div></div></div><strong>3.2 s</strong></div>
+            <button class="replay" type="button" hidden>
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.4 8.4 0 1 1 2 8M4 4v6h6"/></svg>
+              <span>Compare in real time</span>
+            </button>
+          </figure>
+        </div>
+      </section>
+      <section>
+        <h2>Rethinking the CMS</h2>
+        <div>
+          <p>I reconfigured Crownpeak, the content management system behind the site, improving search engine coverage by 37%. I also managed the move of the Digital Futures website to the myhermes domain.</p>
+          <p>When it came to replacing Crownpeak, I put together the case for Prismic, a headless CMS. I secured backing for the switch, which saved £130,000 a year.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Running two squads</h2>
+        <div>
+          <p>As engineering manager and Scrum Master, I helped the two squads decide how much time to spend on new features and how much to reserve for technical debt. I worked with other teams to spot dependencies and check what we could deliver.</p>
+          <p>I led developer guilds where engineers shared what worked across teams. I documented those practices so people outside the sessions could use them too.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Ten people, five promotions</h2>
+        <div>
+          <p>I used regular one-to-ones to understand where each developer wanted to go and coached them towards that next role.</p>
+          <p>Three developers progressed to senior roles, one moved from junior to mid-level and another moved into test automation. All ten stayed with the team during my time as manager.</p>
+        </div>
+      </section>
+      <section>
+        <h2>A first job in engineering</h2>
+        <div>
+          <p>I led an apprenticeship programme that took on six people a year. Every apprentice completed the programme and went on to a junior developer role.</p>
+          <p>As a Senior UX Developer, I designed a three-stage interview process for front-end hires. As manager, I worked with HR to plan recruitment and filled every vacancy on the team.</p>
+        </div>
+      </section>
+    </div>
+    <div class="case-next"><a class="link" href={base + "#contracts"}>Contract work</a><a class="next-link" href={base + "fot8/"}><span>Next case study</span>FOT8</a></div>
+  </article>
+</Portfolio>

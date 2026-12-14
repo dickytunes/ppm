@@ -1,0 +1,53 @@
+[
+  {
+    "slug":"ee","name":"EE","sector":"Telecommunications","role":"Contract Front-End Developer",
+    "alt":"A teal SIM card with gold contacts and the yellow EE logo",
+    "teaser":"Front-end development for EE’s mobile network website.",
+    "intro":"I joined EE as a contract front-end developer. Across a decade of high-traffic web projects, I learnt to judge a page by how well it works on a slow connection and how easily someone can use it with a keyboard.",
+    "study":"plans"
+  },
+  {
+    "slug":"jd","name":"JD Sports","sector":"Retail","role":"Contract Front-End Developer",
+    "alt":"A black JD Sports shopping bag with woven handles",
+    "teaser":"Retail web development for the sportswear brand.",
+    "intro":"I worked on the front end of the JD Sports website. What I like about retail is how quickly you can tell whether an interface works. If I’ve found the right trainers, how soon can I tell if they have my size?",
+    "study":"stock"
+  },
+  {
+    "slug":"moneysupermarket","name":"MoneySuperMarket","sector":"Financial services","role":"Contract Front-End Developer",
+    "alt":"Two overlapping purple and turquoise cards with the MoneySuperMarket wordmark",
+    "teaser":"Turning UI designs into working views for a price comparison platform.",
+    "intro":"I joined the ASP.NET MVC team behind MoneySuperMarket’s comparison website. I turned interface designs into working pages using the data supplied by the application."
+  },
+  {
+    "slug":"manchester","name":"University of Manchester","sector":"Higher education","role":"Contract Front-End Developer",
+    "alt":"A purple University of Manchester notebook with gilt edges and a gold ribbon",
+    "teaser":"Building for students, staff and visitors on the university website.",
+    "intro":"I worked on the University of Manchester’s website as a contract front-end developer. A university site serves people who know exactly which department they need and students who are still working out what to study.",
+    "study":"courses"
+  },
+  {
+    "slug":"npower","name":"npower","sector":"Energy","role":"Contract Developer & Front-End Lead",
+    "alt":"A navy and white stitched football bearing the red npower mark",
+    "teaser":"A Football League microsite and a new electric vehicle platform.",
+    "intro":"Two very different briefs for one client. I built a Football League microsite from scratch and led front-end development for npower’s electric vehicle platform."
+  },
+  {
+    "slug":"manheim","name":"Manheim Retail Services","sector":"Automotive","role":"Contract Web Developer",
+    "alt":"A black key fob with polished metal trim and the Manheim emblem",
+    "teaser":"Rebuilding a dealership application across more than 700 screens.",
+    "intro":"I rebuilt the application car dealerships used to manage sales leads. The move from ColdFusion to ASP.NET gave me the chance to rethink how more than 700 screens worked on different devices."
+  },
+  {
+    "slug":"bradford","name":"University of Bradford","sector":"Higher education","role":"Contract Front-End Developer & Project Lead",
+    "alt":"A teal University of Bradford document folder with papers inside",
+    "teaser":"Taking over a university web rebuild and bringing it in on schedule.",
+    "intro":"I joined to redevelop the university’s main website. When the project manager left, I took on responsibility for the whole project and its launch date."
+  },
+  {
+    "slug":"promethean","name":"Promethean","sector":"Education technology","role":"Contract Front-End Developer",
+    "alt":"An interactive display showing a 40% reduction in page weight",
+    "teaser":"Cutting average page weight by 40% through front-end optimisation.",
+    "intro":"For Promethean, I made the website lighter. By changing how we delivered the code behind each page, I reduced the average amount of data a browser had to download by 40%."
+  }
+]

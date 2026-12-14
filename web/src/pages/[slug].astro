@@ -1,0 +1,39 @@
+---
+import { base } from '../lib/base';
+import Portfolio from '../layouts/Portfolio.astro';
+import ClientArt from '../components/ClientArt.astro';
+import clients from '../portfolio/clients.json';
+
+export function getStaticPaths() {
+  const articles = import.meta.glob<string>('../portfolio/clients/*.html', { query: '?raw', import: 'default', eager: true });
+  return clients.map((client, index) => {
+    const article = articles[`../portfolio/clients/${client.slug}.html`];
+    if (!article) throw new Error('Missing client article for ' + client.slug);
+    return {
+      params: { slug: client.slug },
+      props: { client, article, next: clients[(index + 1) % clients.length] },
+    };
+  });
+}
+
+const { client, article, next } = Astro.props;
+const { slug, name, intro, role, sector, teaser, alt, study } = client;
+---
+<Portfolio title={name + ' — Rich | Pixel Perfect Media'} description={teaser} script={study ? 'client' : undefined}>
+  <article class={`wrap study client-story story-${slug}`}>
+    <div class="case-head">
+      <div class="case-intro">
+        <a class="case-tag" href={base + '#client-' + slug}>Client work</a>
+        <h1>{name === 'MoneySuperMarket' ? <>Money<wbr/>SuperMarket</> : name}<span class="pixel"></span></h1>
+        <p>{intro}</p>
+        <div class="role">{role} <span>{sector}</span></div>
+      </div>
+      <ClientArt slug={slug} alt={alt} loading="eager" />
+    </div>
+    <div class="client-copy" set:html={article} />
+    <div class="case-next">
+      <a class="link" href={base + '#contracts'}>All clients</a>
+      <a class="next-link" href={base + next.slug + '/'}><span>Next client</span>{next.name}</a>
+    </div>
+  </article>
+</Portfolio>

@@ -1,0 +1,31 @@
+<section>
+  <div>
+    <p class="demo-label">Independent portfolio demo</p>
+    <h2>Is my size in stock?</h2>
+    <p>I built this trainer selector for the portfolio using sample stock. Choose a size and switch colour. The selector remembers the size and shows which colours have it in stock.</p>
+  </div>
+  <div class="sample stock-demo" hidden>
+    <fieldset>
+      <legend>Choose a colour</legend>
+      <div class="choices">
+        <label><input type="radio" name="colour" value="Black" data-sizes="6 7 9 10" checked><span class="swatch black"></span>Black</label>
+        <label><input type="radio" name="colour" value="Blue" data-sizes="5 6 8 9 11"><span class="swatch blue"></span>Blue</label>
+        <label><input type="radio" name="colour" value="Sand" data-sizes="5 7 8 10 11"><span class="swatch sand"></span>Sand</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>UK shoe size</legend>
+      <div class="choices sizes">
+        <label><input type="radio" name="size" value="5">5</label>
+        <label><input type="radio" name="size" value="6">6</label>
+        <label><input type="radio" name="size" value="7" checked>7</label>
+        <label><input type="radio" name="size" value="8">8</label>
+        <label><input type="radio" name="size" value="9">9</label>
+        <label><input type="radio" name="size" value="10">10</label>
+        <label><input type="radio" name="size" value="11">11</label>
+      </div>
+    </fieldset>
+    <output aria-live="polite"></output>
+  </div>
+  <noscript>The selector uses sample sizes and colours. Enable JavaScript to try it.</noscript>
+</section>

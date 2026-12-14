@@ -1,0 +1,76 @@
+---
+import { base } from '../lib/base';
+import Portfolio from '../layouts/Portfolio.astro';
+import FOT8Art from '../components/FOT8Art.astro';
+---
+<Portfolio title="FOT8 — Rich | Pixel Perfect Media"
+  description="How I built a mobile app and a geospatial API for 250,000+ locations using Python, FastAPI, PostGIS and AI-assisted development."
+  script="project">
+  <article class="wrap study study-fot8">
+    <div class="case-head">
+      <div class="case-intro">
+        <a class="case-tag" href={base + "#work"}>All work</a>
+        <h1>FOT8<span class="pixel"></span></h1>
+        <p>I designed and built FOT8, a mobile app that combines location search with local forecasts. As the sole engineer, I was responsible for the architecture, data pipeline, API and user interface.</p>
+        <div class="role">System Architect &amp; Lead Engineer <span>RAP Media Ltd · Dec 2024 – present</span></div>
+      </div>
+      <div class="preview-wrap">
+        <FOT8Art loading="eager" />
+        <button class="view-screens pill" type="button" aria-haspopup="dialog" hidden>
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+          View screens
+        </button>
+        <dialog aria-labelledby="screen-title" class="viewer">
+          <div class="viewer-top">
+            <h2 id="screen-title">FOT8</h2>
+            <button type="button" class="dismiss" aria-label="Close screens" autofocus><svg class="icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+          </div>
+          <div class="views">
+            <img width="691" height="1536" src={base + "assets/work/fot8-discovery.jpg"} alt="FOT8’s nearby places list showing the Old Town City Hall Tower in Prague and its local conditions.">
+            <img width="691" height="1536" src={base + "assets/work/fot8-light.jpg"} alt="A street map shows sun and moon directions. A graph and the current verdict show the light window for the tower." hidden>
+          </div>
+          <div class="view-options" role="group" aria-label="Choose a screen">
+            <button type="button" aria-pressed="true">Nearby places</button>
+            <button type="button" aria-pressed="false">Light forecast</button>
+          </div>
+        </dialog>
+      </div>
+    </div>
+    <dl class="results">
+      <div><dt>Locations worldwide</dt><dd>250,000+</dd></div>
+      <div><dt>Mobile bounding-box queries</dt><dd>&lt;200 ms</dd></div>
+      <div><dt>Engineer</dt><dd>1</dd></div>
+    </dl>
+    <div class="case-copy">
+      <section>
+        <h2>Designing the mobile interface</h2>
+        <div>
+          <p>In a city centre, dozens of locations can fall within walking distance. I made a list the default view so users can compare nearby places without opening individual map pins.</p>
+          <p>The detail screen combines a map, local conditions and a forecast. Users can compare times throughout the day without leaving the location they’re viewing.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Making global data feel local</h2>
+        <div>
+          <p>I built a pipeline to process planet-scale OpenStreetMap data locally. The mobile app only needs a small part of that dataset at a time, so I used PostGIS to query a geographic bounding box.</p>
+          <p>Those database queries ran in under 200 milliseconds. I wrote the API in Python using FastAPI to connect the mobile app to PostgreSQL 17.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Updating content at scale</h2>
+        <div>
+          <p>With more than a quarter of a million locations in the guide, I needed a way to collect images at scale. I built a distributed service on Cloudflare Workers to handle the requests within the image providers’ rate limits.</p>
+          <p>I integrated Directus so changes to location data reach users without a new app release.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Keeping AI inside the architecture</h2>
+        <div>
+          <p>I founded RAP Media Ltd to test an approach I call Architecture-Led Development. For FOT8, I wrote architecture decision records and defined the data each service could send and receive. I used those rules to brief the AI on one change at a time.</p>
+          <p>The same contracts gave me a way to check the output across the Python services and the front end. I could change one part without having to describe the entire system again.</p>
+        </div>
+      </section>
+    </div>
+    <div class="case-next"><a class="link" href={base + "#contracts"}>Contract work</a><a class="next-link" href={base + "evri/"}><span>Next case study</span>Evri</a></div>
+  </article>
+</Portfolio>

@@ -1,0 +1,10 @@
+---
+import { base } from '../lib/base';
+const { loading = 'lazy' } = Astro.props;
+---
+<div class="art fot8-art">
+  <div class="devices">
+    <img loading={loading} src={base + "assets/work/fot8-discovery.jpg"} alt="FOT8 showing nearby locations in Prague" width="691" height="1536">
+    <img loading={loading} src={base + "assets/work/fot8-light.jpg"} alt="Light forecast for the Old Town Hall Tower" width="691" height="1536">
+  </div>
+</div>

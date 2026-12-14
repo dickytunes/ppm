@@ -1,0 +1,7 @@
+---
+import { base } from '../lib/base';
+const { slug, alt, loading = 'lazy' } = Astro.props;
+---
+<div class={`art client-art art-${slug}`}>
+  <img src={`${base}assets/work/clients/${slug}.webp`} width="1000" height="940" loading={loading} alt={alt}>
+</div>

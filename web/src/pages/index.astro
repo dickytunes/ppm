@@ -1,113 +1,162 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCaseStudies, getSettings } from '../lib/content';
-
-const settings = await getSettings();
-const caseStudies = await getCaseStudies();
-const base = import.meta.env.BASE_URL?.replace(/\/$/, '') || '';
-
-const title = settings?.name || "Richard";
-const roles = settings?.roles || ["Web Developer", "Engineering Manager"];
-const shortBio = settings?.shortBio || "I build accessible, performant web applications and lead engineering teams to deliver exceptional digital experiences.";
-const featured = caseStudies.slice(0, 3);
+import { base } from '../lib/base';
+import Portfolio from '../layouts/Portfolio.astro';
+import FOT8Art from '../components/FOT8Art.astro';
+import EVRIArt from '../components/EVRIArt.astro';
+import clients from '../portfolio/clients.json';
+import ClientArt from '../components/ClientArt.astro';
 ---
-
-<BaseLayout title={`${title} – Portfolio`} current="portfolio">
-  <!-- Hero Section -->
-  <section class="relative min-h-[90vh] flex flex-col justify-center px-margin-mobile md:px-gutter overflow-hidden">
-    <!-- Ambient glow -->
-    <div class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none animate-drift"></div>
-    <div class="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[100px] pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-container mx-auto w-full flex flex-col gap-6 py-16 lg:py-24">
-      <!-- Availability badge -->
-      <div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-container/30 border border-outline-variant/30 rounded-full w-fit">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span class="font-mono text-[11px] text-primary">AVAILABLE FOR PROJECTS</span>
+<Portfolio title="Rich — Senior Software Engineer & Architect | Pixel Perfect Media"
+  description="Available for remote roles and contracts. Explore Rich’s work in AI-assisted software development, architecture, front-end engineering and leadership."
+  script="sculpture">
+  <section class="hero wrap" aria-labelledby="name">
+    <div class="intro">
+      <div class="availability"><span class="signal"></span>Available for remote work</div>
+      <h1 id="name"><span class="greeting">Hi, I’m </span>Rich<span class="pixel"></span></h1>
+      <p class="pitch"><strong>I’m a software architect and lead engineer.</strong> I started out as a front-end developer, took on full-stack contracts and went on to manage two engineering teams at Evri. Now I’m building FOT8 with AI.</p>
+      <div class="hero-links">
+        <a class="pill primary" href="#work"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h6.5v6.5H0zM9.5 0H16v6.5H9.5zM0 9.5h6.5V16H0zM9.5 9.5H16V16H9.5z"/></svg>View work</a>
+        <a href={base + "Rich-CV-web.pdf"} class="cv" download><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="link">Download CV</span></a>
       </div>
-
-      <!-- Headline -->
-      <div class="flex flex-col">
-        <h2 class="font-sans text-headline-lg-mobile md:text-headline-lg text-on-surface-variant">Engineering Manager &amp;</h2>
-        <h1 class="font-sans text-headline-xl text-on-surface -mt-1 md:-mt-2">Web Developer.</h1>
-      </div>
-
-      <!-- Name / Location panel -->
-      <div class="flex flex-col gap-1 border-l border-outline-variant/30 pl-4 py-2">
-        <p class="font-label-caps text-label-caps text-primary tracking-widest">{title.toUpperCase()}</p>
-        <p class="font-mono text-label-code opacity-60">LONDON, UK // 51.5074° N, 0.1278° W</p>
-      </div>
-
-      <!-- Bio -->
-      <p class="text-on-surface-variant max-w-[90%] md:max-w-lg leading-relaxed text-body-md">
-        {shortBio}
-      </p>
-
-      <!-- CTAs -->
-      <div class="flex flex-wrap items-center gap-4 mt-4">
-        <a
-          href={`${base}/case-studies`}
-          class="bg-off-white text-off-black px-8 py-3 font-label-caps text-label-caps transition-all active:scale-95 hover:bg-white"
-        >
-          VIEW_PORTFOLIO
-        </a>
-        <button
-          class="border border-outline-variant text-on-surface px-6 py-3 font-label-caps text-label-caps flex items-center gap-2 active:bg-surface-container-high hover:border-on-surface-variant transition-all"
-        >
-          RESUME
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-          </svg>
-        </button>
+    </div>
+    <div class="exhibit">
+      <div class="cube-stage">
+      <button class="sculpture" type="button" aria-label="Assemble the cube" disabled>
+        <span class="registration" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="model">
+          <img class="pose" width="1360" height="1224" src={base + "assets/cube/open.webp"} alt="Exploded cube of silver, graphite, white and orange blocks" fetchpriority="high" draggable="false">
+          <canvas width="560" height="504" aria-hidden="true" hidden></canvas>
+        </span>
+        <span class="interact" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" width="19" height="19"><path d="M3 7.2 12 2l9 5.2v9.6L12 22l-9-5.2zM3.3 7.4 12 12.5l8.7-5.1M12 12.5v9.2"/></svg>
+          <span>Assemble</span>
+        </span>
+      </button>
+      <input class="assembly" type="range" aria-label="Cube assembly" min="0" max="36" value="0" hidden>
       </div>
     </div>
   </section>
-
-  <!-- Featured Case Studies -->
-  {featured.length > 0 && (
-    <section class="px-margin-mobile md:px-gutter pb-20">
-      <div class="max-w-container mx-auto">
-        <div class="flex items-center justify-between mb-8">
-          <div>
-            <p class="font-mono text-[11px] text-primary/80 uppercase tracking-widest mb-2">Featured Work</p>
-            <h2 class="font-sans text-headline-lg-mobile md:text-headline-lg text-on-surface">Selected Case Studies</h2>
-          </div>
-          <a
-            href={`${base}/case-studies`}
-            class="hidden sm:flex items-center gap-2 font-mono text-label-code text-on-surface-variant hover:text-primary transition-colors"
-          >
-            View all
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
+  <aside class="wrap credits" aria-label="Previous employers and clients">
+    <p class="eyebrow">Previously with</p>
+    <div class="marks">
+      <a href={base + "evri/"}><img src={base + "assets/clients/evri.svg"} class="evri" alt="Evri"></a>
+      <a href={base + "ee/"}><img src={base + "assets/clients/ee.svg"} class="ee" alt="EE"></a>
+      <a href={base + "jd/"}><img src={base + "assets/clients/jd.svg"} class="jd" alt="JD Sports"></a>
+      <a href={base + "moneysupermarket/"}><img src={base + "assets/clients/moneysupermarket.svg"} class="msm" alt="MoneySuperMarket"></a>
+      <a href={base + "npower/"}><img src={base + "assets/clients/npower.svg"} class="npower" alt="npower"></a>
+      <a href={base + "manchester/"}><img src={base + "assets/clients/manchester.svg"} class="uni" alt="The University of Manchester"></a>
+    </div>
+  </aside>
+  <section class="wrap section work" id="work" aria-labelledby="work-title">
+    <div class="work-heading">
+      <h2 id="work-title">Selected work<span class="pixel"></span></h2>
+      <a class="contract-jump" href="#contracts">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M1 3h3v3H1zm0 5.5h3v3H1zM1 14h3v3H1zM7 3.6h12v1.8H7zm0 5.5h12v1.8H7zm0 5.5h12v1.8H7z"/></svg>
+        <span class="read">Client work</span>
+      </a>
+    </div>
+    <div class="projects">
+      <a href={base + "fot8/"} class="project feature feature-fot8">
+        <FOT8Art />
+        <div class="feature-copy">
+          <span class="eyebrow">Product architecture</span>
+          <h3>FOT8<span class="pixel"></span></h3>
+          <p>As FOT8’s sole engineer, I built the mobile app, its Python API and the data pipeline that powers location search worldwide.</p>
+          <div class="evidence"><strong>250,000+</strong> locations worldwide</div>
+          <span class="read">View case study</span>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {featured.map((study) => (
-            <a
-              href={`${base}/case-studies/${study.slug}`}
-              class="glass-card p-6 flex flex-col gap-4 group active:scale-[0.98] transition-transform duration-200"
-            >
-              <div class="flex justify-between items-start">
-                <span class="font-mono text-[11px] text-primary/80 uppercase tracking-widest">{study.role}</span>
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-on-surface-variant/40 group-hover:text-primary transition-colors">
-                  <path d="M7 17L17 7M17 7H7M17 7V17"/>
-                </svg>
-              </div>
-              <h3 class="font-sans text-headline-lg-mobile text-on-surface leading-tight">{study.title}</h3>
-              <p class="font-sans text-body-sm text-on-surface-variant line-clamp-2">{study.summary}</p>
-              {study.technologies.length > 0 && (
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  {study.technologies.slice(0, 4).map((tech) => (
-                    <span class="bg-surface-container-high text-on-surface px-2 py-1 font-mono text-[10px] rounded">{tech}</span>
-                  ))}
-                </div>
-              )}
-            </a>
-          ))}
+      </a>
+      <a href={base + "evri/"} class="project feature feature-evri">
+        <EVRIArt />
+        <div class="feature-copy">
+          <span class="eyebrow">Engineering leadership</span>
+          <h3>Evri<span class="pixel"></span></h3>
+          <p>I joined as a UX developer and went on to lead ten developers across two teams. We cut page load times from 5.8 to 3.2 seconds.</p>
+          <div class="evidence"><strong>£130,000</strong> saved each year on the CMS</div>
+          <span class="read">View case study</span>
         </div>
+      </a>
+    </div>
+  </section>
+  <section id="approach" class="approach" aria-labelledby="method">
+    <div class="wrap section split">
+      <div class="method-title">
+        <h2 id="method">How I work <br>with AI<span class="pixel"></span></h2>
+        <svg class="layers" aria-hidden="true" viewBox="0 0 360 278" fill="none" stroke-linejoin="round">
+    <defs>
+      <g id="plane" stroke="currentColor">
+        <path d="M20 74 180 2 340 74 180 146Z" fill="#191918"/>
+        <path d="m60 56 160 72M100 38l160 72M140 20l160 72M60 92l160-72M100 110l160-72M140 128l160-72" opacity=".62"/>
+        <path d="M20 74v5l160 72 160-72v-5M180 146v5"/>
+      </g>
+      <g id="unit">
+        <path fill="#f34a0e" d="M0 0 40 18 40-17 0-35Z"/>
+        <path fill="#b33608" d="M40 18 80 0 80-35 40-17Z"/>
+        <path fill="#ff8148" d="M0-35 40-53 80-35 40-17Z"/>
+      </g>
+    </defs>
+    <path stroke="#777" stroke-dasharray="2 5" d="M20 74v120M340 74v120M180 146v120"/>
+    <g class="layer base-layer"><use href="#plane" y="120"/><use href="#unit" x="140" y="248"/></g>
+    <g class="layer mid-layer"><use href="#plane" y="60"/><use href="#unit" x="220" y="152"/></g>
+    <g class="layer top-layer"><use href="#plane"/><use href="#unit" x="100" y="92"/></g>
+  </svg>
       </div>
-    </section>
-  )}
-</BaseLayout>
+      <div class="decisions">
+        <p class="lead">I designed and built FOT8 as its sole engineer. Here’s how I kept the app and its API in step while using AI to write code.</p>
+        <details name="method" open>
+          <summary>Define the contract</summary>
+          <p>A location’s coordinates stay the same as its forecast changes. I define which fields belong to each record and document what the API returns before generating code.</p>
+        </details>
+        <details name="method">
+          <summary>Set limits for the AI</summary>
+          <p>I give the model one task, the relevant architecture decision and the data schema. For example, it can build the interface for a forecast while the contract fixes which fields the API supplies.</p>
+        </details>
+        <details name="method">
+          <summary>Verify the result</summary>
+          <p>I review the code against the contract and test performance. When a user moves the map, the database has to find the locations in view. I measured those queries at under 200 milliseconds.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section contracts" id="contracts" aria-labelledby="contracts-title">
+    <div class="work-heading">
+      <h2 id="contracts-title">Client work<span class="pixel"></span></h2>
+      <div class="gallery-controls" role="group" aria-label="Client layout" hidden>
+        <button type="button" aria-pressed="true" data-layout="gallery" aria-controls="client-gallery">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M0 0h6.5v6.5H0zM9.5 0H16v6.5H9.5zM0 9.5h6.5V16H0zM9.5 9.5H16V16H9.5z"/></svg>
+          <span>Gallery</span>
+        </button>
+        <button type="button" aria-pressed="false" data-layout="list" aria-controls="client-gallery">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M0 1h16v2H0zM0 7h16v2H0zM0 13h16v2H0z"/></svg>
+          <span>List</span>
+        </button>
+      </div>
+    </div>
+    <p class="client-intro">Over a decade as a contract developer, I worked with a wide range of clients across retail, finance, telecoms, energy, education and the automotive industry.</p>
+    <div id="client-gallery" class="client-gallery">
+      {clients.map(({ slug, name, teaser, alt }) => (
+        <a href={base + slug + '/'} class="project contract-project" id={'client-' + slug} aria-labelledby={`title-${slug} action-${slug}`} aria-describedby={'teaser-' + slug}>
+          <ClientArt slug={slug} alt={alt} />
+          <div class="client-caption">
+            <h3 id={'title-' + slug}>{name}</h3>
+            <p id={'teaser-' + slug}>{teaser}</p>
+          </div>
+          <span class="read" id={'action-' + slug}>View project</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="wrap section split about" id="about" aria-labelledby="background">
+    <div>
+      <h2 id="background">About me<span class="pixel"></span></h2>
+      <div class="location"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 10c0 5.4-7.5 12-7.5 12S4.5 15.4 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Shropshire, UK<span></span><time class="uk-time"></time></div>
+    </div>
+    <div class="story">
+      <p class="bio-lead">I’m Rich, a senior software engineer and architect with more than 15 years’ experience building software and leading teams.</p>
+      <p>After a decade of <a href="#contracts" class="inline-link">front-end and full-stack contracts</a>, I joined <a class="inline-link" href={base + "evri/"}>Evri</a> as a senior UX developer. I went on to manage ten developers across two teams and helped five earn promotions.</p>
+      <p>My front-end work spans TypeScript, Vue and Nuxt. For <a class="inline-link" href={base + "fot8/"}>FOT8</a>, I also designed the system architecture and built the API and location search using Python, FastAPI and PostGIS.</p>
+      <p>I’m available for remote roles and contracts in software engineering, architecture and technical leadership.</p>
+      <a class="cv" href={base + "Rich-CV-web.pdf"} download><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span class="link">Download CV</span></a>
+    </div>
+  </section>
+</Portfolio>

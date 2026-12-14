@@ -1,0 +1,7 @@
+---
+import { base } from '../lib/base';
+const { loading = 'lazy' } = Astro.props;
+---
+<div class="art evri-art">
+  <img class="parcel" loading={loading} src={base + "assets/work/parcel.webp"} alt="Illustration of a blue Evri parcel">
+</div>
