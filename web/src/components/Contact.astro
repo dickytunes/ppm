@@ -1,30 +1,42 @@
+---
+import contact from '../portfolio/contact.json';
+const formId = (import.meta.env.PUBLIC_FORMSPREE_ID ?? contact.formspreeId).trim();
+const email = (import.meta.env.PUBLIC_CONTACT_EMAIL ?? contact.publicEmail).trim();
+if (formId && !/^[a-z0-9]+$/i.test(formId)) {
+  throw new Error('The Formspree ID must contain only the ID after /f/');
+}
+---
 <div class="enquiry">
-  <form class="contact-form" action="https://formspree.io/f/xbldlbwk" method="post" aria-label="Contact Rich">
-    <div class="fields">
-      <label for="sender">Your name
-        <input type="text" id="sender" name="name" autocomplete="name" required maxlength="100">
+  {formId && <>
+    <form class="contact-form" action={`https://formspree.io/f/${formId}`} method="post" aria-label="Contact Rich">
+      <div class="fields">
+        <label for="sender">Your name
+          <input type="text" id="sender" name="name" autocomplete="name" required maxlength="100">
+        </label>
+        <label for="reply">Email address
+          <input type="email" id="reply" name="email" autocomplete="email" inputmode="email" required maxlength="254" autocapitalize="none" spellcheck="false">
+        </label>
+      </div>
+      <label class="trap" aria-hidden="true">Leave blank
+        <input name="_gotcha" type="text" autocomplete="off" tabindex="-1">
       </label>
-      <label for="reply">Email address
-        <input type="email" id="reply" name="email" autocomplete="email" inputmode="email" required maxlength="254" autocapitalize="none" spellcheck="false">
+      <label for="message">Message
+        <textarea id="message" name="message" autocomplete="off" rows="4" required maxlength="4000" placeholder="Tell me about the role or project."></textarea>
       </label>
+      <label class="consent"><input type="checkbox" required> I agree to my details being stored to respond to this enquiry.</label>
+      <div class="form-actions">
+        <button class="pill send" type="submit">Send message</button>
+        <small>Formspree delivers your message so I can reply to your enquiry.</small>
+      </div>
+      <div class="submit-error" role="alert"></div>
+    </form>
+    <div class="receipt" tabindex="-1" hidden>
+      <svg class="icon" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5 9 18 20.5 6"/></svg>
+      <h3>Message sent<span class="pixel"></span></h3>
+      <p>Thanks for getting in touch. I’ll get back to you soon.</p>
+      <button type="button" class="link">Send another message</button>
     </div>
-    <label class="trap" aria-hidden="true">Leave blank
-      <input name="_gotcha" type="text" autocomplete="off" tabindex="-1">
-    </label>
-    <label for="message">Message
-      <textarea id="message" name="message" autocomplete="off" rows="4" required maxlength="4000" placeholder="Tell me about the role or project."></textarea>
-    </label>
-    <label class="consent"><input type="checkbox" required> I agree to my details being stored to respond to this enquiry.</label>
-    <div class="form-actions">
-      <button class="pill send" type="submit">Send message</button>
-      <small>Formspree delivers your message so I can reply to your enquiry.</small>
-    </div>
-    <div class="submit-error" role="alert"></div>
-  </form>
-  <div class="receipt" tabindex="-1" hidden>
-    <svg class="icon" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5 9 18 20.5 6"/></svg>
-    <h3>Message sent<span class="pixel"></span></h3>
-    <p>Thanks for getting in touch. I’ll get back to you soon.</p>
-    <button type="button" class="link">Send another message</button>
-  </div>
+  </>}
+  {!formId && !email && <p>The contact form is temporarily unavailable.</p>}
+  {email && <p><a class="link" href={`mailto:${email}?subject=Portfolio%20enquiry`}>Email Rich at {email}</a></p>}
 </div>

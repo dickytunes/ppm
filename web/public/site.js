@@ -73,6 +73,7 @@
   }
 
   const form = document.querySelector(".contact-form");
+  if (!form) return;
   const button = form.querySelector('[type="submit"]');
   const receipt = document.querySelector(".receipt");
   const error = form.querySelector(".submit-error");
@@ -107,6 +108,10 @@
       });
       const data = await response.json();
       if (!response.ok || data.ok === false) {
+        if (response.status === 404 || data.errors?.[0]?.code === "FORM_NOT_FOUND") {
+          error.textContent = "The contact form is unavailable. Your message hasn’t been sent. You can still copy it from the form.";
+          return;
+        }
         error.textContent = data.errors?.[0]?.message || data.error || "Your message couldn’t be sent. Please try again.";
         return;
       }
